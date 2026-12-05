@@ -2,6 +2,14 @@
 
 ### 🚀 Features
 
+### 🔧 Klipper 0.14.0 Compatibility
+- **No longer support `max_accel_to_decel`** (removed in Klipper 0.14.0)
+- **Only support `minimum_cruise_ratio`** going forward
+- Enable `minimum_cruise_ratio: 0.5` by default in all kinematics configs
+- Update `END_PRINT` macro to only use `minimum_cruise_ratio`
+
+### 🚀 Features
+
 - Add axis twist compensation support with a dockable probe aware calibration wizard (per-size configs, CALIBRATE_AXIS_TWIST / QUERY_AXIS_TWIST_COMPENSATION / CLEAR_AXIS_TWIST_COMPENSATION macros)
 - Add dockable probe aware SCREWS_TILT_CALCULATE wrapper with per-size screws_tilt configs
 - Add Cartographer ADXL configs
