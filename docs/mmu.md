@@ -102,3 +102,56 @@ If you have the previous message in the console when Klippain is starting, you w
 If you encounter an error despite the gate being loaded correctly, it's often because the gate was previously marked as empty and hasn't had its status updated. To resolve this during a print, for instance, you can use the command `MMU_GATE_MAP GATE=n AVAILABLE=1`.
 
 It's a best practice to verify the state of each gate after changing filaments. Use the `MMU_GATE_MAP` command to ensure your setup is accurate. Additionally, the `MMU_CHECK_GATE` command allows you to update the status for all MMU gates. If you need to update specific gates or tools, you can use commands like `MMU_CHECK_GATE TOOLS=0,2,5` to check and update tools 0, 2, and 5, or `MMU_CHECK_GATE GATES=0,2,5` for gates 0, 2, and 5, respectively.
+
+### Happy Hare v4 Command Examples
+
+Common v4 commands for daily use:
+
+```gcode
+# Print lifecycle
+MMU_START_SETUP                    # Full print start (home, gate check, tool select)
+MMU_START_LOAD_INITIAL_TOOL        # Load initial filament
+MMU_END                            # Print end (unload, reset TTG, stats)
+
+# Gate/Tool management
+MMU_CHECK_GATE                     # Check all gates
+MMU_CHECK_GATE TOOLS=0,2,5         # Check specific tools
+MMU_CHECK_GATE GATES=0,2,5         # Check specific gates
+MMU_GATE_MAP GATE=0 AVAILABLE=1    # Mark gate as available
+MMU_GATE_MAP GATE=0 SPOOLID=abc123 # Set Spoolman spool ID
+MMU_SELECT TOOL=2                  # Select tool
+MMU_SELECT BYPASS=1                # Enter bypass mode
+MMU_REMAP_TTG TOOL=0 GATE=3        # Remap tool to gate
+
+# Filament operations
+MMU_LOAD                           # Load filament to nozzle
+MMU_UNLOAD                         # Unload from nozzle
+MMU_PRELOAD                        # Preload to selector
+MMU_CHANGE_TOOL TOOL=1             # Change to tool (with unload/load)
+
+# Advanced features (v4)
+MMU_FLOWGUARD ENABLE=1             # Enable FlowGuard
+MMU_FLOWGUARD ENABLE=0             # Disable FlowGuard
+MMU_ESPOOLER GATE=0 OPERATION=assist  # eSpooler assist
+MMU_ESPOOLER GATE=0 OPERATION=rewind  # eSpooler rewind
+MMU_NFC_SCAN GATE=0                # Scan NFC tag
+MMU_STATS COUNTER=cutter_blade INCR=1 # Increment cutter counter
+MMU_STATS COUNTER=servo_down INCR=1   # Increment servo counter
+MMU_TEST_CONFIG sync_to_extruder=1   # Enable sync-to-extruder
+MMU_TEST_CONFIG flowguard_enabled=1  # Enable FlowGuard via config
+
+# Debug
+MMU_DUMP_VARS                      # Dump all MMU variables
+_KLIPPAIN_MMU_GET_UNIT_INFO        # Show unit info (multi-unit)
+```
+
+### Maintenance Counters (v4)
+
+Track servo and cutter usage for preventive maintenance:
+
+```cfg
+variable_mmu_servo_down_limit: 10000   # Alert after N servo down operations
+variable_mmu_cutter_blade_limit: 5000  # Alert after N cuts
+```
+
+These integrate with `MMU_STATS` and the `_MMU_EVENT` hook (`filament_cut`, `servo_down` events).

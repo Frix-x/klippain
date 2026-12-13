@@ -1,3 +1,18 @@
+## [Unreleased]
+
+### 🚀 Features
+- feat(mmu): Happy Hare v4 compatibility — updated printer variables, print lifecycle hooks, state change extensions
+- feat(mmu): Multi-unit MMU support via printer.mmu_machine
+- feat(mmu): FlowGuard, eSpooler, NFC/RFID helper macros
+
+### 🐛 Bug Fixes
+- fix(mmu): Migrated deprecated is_locked/is_paused/clog_detection variables
+- fix(mmu): Aligned print start/end with v4 MMU_START_SETUP/MMU_END
+
+### 💼 Other
+- docs(mmu): Updated MMU documentation for Happy Hare v4
+- docs: Added Happy Hare v3→v4 migration guide
+
 ## [4.4.0-beta.1]
 
 ### 🚀 Features
