@@ -34,6 +34,11 @@ Klippain includes native integration with **Happy Hare v4** (the universal MMU d
 - **Migration from v3**: [Happy Hare v3→v4 Migration](./docs/happy-hare-v4-migration.md)
 - **Variables reference**: [MMU Variables](./docs/variables.md#mmu-variables)
 
+### Full Module Reference
+
+- **What Klippain Handles**: [Module/Feature Inventory](./docs/KLIPPAIN_MODULES.md) — print lifecycle, homing, probing, calibration, MMU, materials, hardware, etc.
+- **Features Overview**: [Features Documentation](./docs/features.md)
+
 
 ## Installation
 
