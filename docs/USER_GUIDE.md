@@ -98,6 +98,14 @@ variable_probe_dock_location_xy: 10, 10
 variable_probe_servo_angle_retracted: 0
 variable_probe_servo_angle_deployed: 90
 
+# MMU (if using Happy Hare v4)
+variable_klippain_mmu_enabled: True
+variable_mmu_force_homing_in_start_print: True
+variable_mmu_check_gates_on_start_print: True
+variable_mmu_check_errors_on_start_print: True
+variable_mmu_automap_strategy: "closest_color"
+variable_mmu_flowguard_enabled: True
+
 # Materials (PA, retract, etc. per filament)
 # See variable_material_parameters dict
 ```
@@ -157,6 +165,9 @@ cp ~/printer_data/config/user_templates/variables.cfg ~/printer_data/config/vari
 variable_klippain_mmu_enabled: True
 variable_mmu_force_homing_in_start_print: True
 variable_mmu_check_gates_on_start_print: True
+variable_mmu_check_errors_on_start_print: True
+variable_mmu_automap_strategy: "closest_color"
+variable_mmu_flowguard_enabled: True
 
 # 4. Restart Klipper
 sudo systemctl restart klipper
@@ -212,7 +223,7 @@ END_PRINT
 | Step | Macro | Purpose | Guide |
 |------|-------|---------|-------|
 | 1 | `PROBE_CALIBRATE` | Probe Z offset | [Virtual Z Probes](features/virtual_z_probes.md) |
-| 2 | `Z_CALIBRATION` / `Z_TILT_ADJUST` / `QUAD_GANTRY_LEVEL` | Bed level | [configuration.md](configuration.md) |
+| 2 | `Z_CALIBRATION` / `Z_TILT_ADJUST` / `QUAD_GANTRY_LEVEL` | Bed level | [Tilting](features/tilting.md) / [Z Calibration](features/z_calibration.md) |
 | 3 | `BED_MESH_CALIBRATE` | Mesh leveling | [Adaptive Bed Mesh](features/adaptive_bed_mesh.md) |
 | 4 | `CALIBRATE_PRESSURE_ADVANCE` | PA per material | [PA Calibration](features/pa_calibration.md) |
 | 5 | `CALIBRATE_FLOW` | Extrusion multiplier | [Flow Calibration](features/flow_calibration.md) |
@@ -252,7 +263,7 @@ CALIBRATE_AXIS_TWIST
 
 **Printer Settings → Machine G-code → Start G-code:**
 ```gcode
-START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MATERIAL=[filament_type] SIZE={first_layer_print_min[0]}_{first_layer_print_min[1]}_{first_layer_print_max[0]}_{first_layer_print_max[1]} INITIAL_TOOL=[initial_tool] TOOLS_USED=!referenced_tools! CHECK_GATES=1
+START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] MATERIAL=[filament_type] SIZE={first_layer_print_min[0]}_{first_layer_print_min[1]}_{first_layer_print_max[0]}_{first_layer_print_max[1]} INITIAL_TOOL={tool} TOOLS_USED=!referenced_tools! CHECK_GATES=1
 ```
 
 **End G-code:**
@@ -264,7 +275,7 @@ END_PRINT
 
 **Printer Settings → Custom G-code → Start G-code:**
 ```gcode
-START_PRINT EXTRUDER_TEMP={first_layer_temperature[initial_extruder]} BED_TEMP=[first_layer_bed_temperature] MATERIAL=[filament_type] SIZE={first_layer_print_min[0]}_{first_layer_print_min[1]}_{first_layer_print_max[0]}_{first_layer_print_max[1]} INITIAL_TOOL={initial_extruder} TOOLS_USED=!referenced_tools! CHECK_GATES=1
+START_PRINT EXTRUDER_TEMP={first_layer_temperature[initial_extruder]} BED_TEMP=[first_layer_bed_temperature] MATERIAL=[filament_type] SIZE={first_layer_print_min[0]}_{first_layer_print_min[1]}_{first_layer_print_max[0]}_{first_layer_print_max[1]} INITIAL_TOOL={tool} TOOLS_USED=!referenced_tools! CHECK_GATES=1
 ```
 
 **End G-code:**
@@ -343,11 +354,11 @@ DUMP_VARIABLES
 
 | Need | Go To |
 |------|-------|
-| **Install from scratch** | This guide → [configuration.md](configuration.md) |
+| **Install from scratch** | This guide (Fresh Install) → [configuration.md](configuration.md) |
 | **Add MMU** | [HAPPY_HARE_MMU_SETUP.md](HAPPY_HARE_MMU_SETUP.md) |
+| **Module inventory & enables** | [KLIPPAIN_MODULES.md](KLIPPAIN_MODULES.md) |
 | **Calibrate PA/Flow/IS** | [features/](features/) — each has a `.md` |
 | **All variables** | [variables.md](variables.md) |
-| **All modules** | [KLIPPAIN_MODULES.md](KLIPPAIN_MODULES.md) |
 | **Overrides examples** | [overrides.md](overrides.md) |
 | **Migration v3→v4** | [happy-hare-v4-migration.md](happy-hare-v4-migration.md) |
 | **Pinout reference** | [pinout.md](pinout.md) |

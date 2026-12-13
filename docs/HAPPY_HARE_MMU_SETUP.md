@@ -24,7 +24,7 @@ wget -O - https://raw.githubusercontent.com/ndotzbgt/klippain/main/install.sh | 
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 cd Happy-Hare
-./install.sh -m    # Use menuconfig for guided setup
+./install.sh -m    # Use menuconfig for guided setup (MMU type, board, sensors)
 ```
 
 **Do NOT re-run Klippain's `install.sh` after Happy Hare.** Klippain's installer doesn't manage Happy Hare — they're independent.
@@ -42,7 +42,7 @@ cd Happy-Hare
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 cd Happy-Hare
-./install.sh -m
+./install.sh -m    # Use menuconfig for guided setup (MMU type, board, sensors)
 
 # 2. Enable MMU in Klippain
 # Edit your printer.cfg (in ~/printer_data/config):
@@ -79,8 +79,8 @@ cp user_templates/variables.cfg variables.cfg
 ```bash
 # On Klipper host
 cd ~/Happy-Hare
-./install.sh -i    # Re-run if needed
-# Select MMU type, board, sensors via menuconfig
+./install.sh -m    # Use menuconfig to (re)configure MMU type, board, sensors
+# Or ./install.sh -i for non-interactive install with saved choices
 ```
 
 ### 2. Verify Hardware
