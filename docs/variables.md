@@ -168,6 +168,17 @@ Each material can have:
 | `variable_mmu_check_gates_on_start_print` | `False` | Check gates at start of print (recommended: True with TOOLS_USED in slicer) |
 | `variable_mmu_check_errors_on_start_print` | `False` | Early check of MMU errors during START_PRINT |
 
+### Happy Hare v4 MMU Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `variable_mmu_automap_strategy` | `"closest_color"` | TTG automap strategy: `none`, `filament_name`, `spool_id`, `material`, `closest_color`, `color` |
+| `variable_mmu_flowguard_enabled` | `True` | Enable FlowGuard clog/tangle detection |
+| `variable_mmu_espooler_enabled` | `False` | Enable eSpooler external spool handling |
+| `variable_mmu_nfc_enabled` | `False` | Enable NFC/RFID tag reading on gates |
+| `variable_mmu_servo_down_limit` | `10000` | Maintenance alert threshold for servo down operations |
+| `variable_mmu_cutter_blade_limit` | `5000` | Maintenance alert threshold for cutter blade operations |
+
 ## Filter Variables
 
 | Variable | Default | Description |
