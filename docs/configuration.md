@@ -2,6 +2,8 @@
 
 Klippain requires a few simple steps to configure and customize it for your printer: please follow the following documentation step by step in order to get your printer running.
 
+> **New to Klippain?** Start with the [📖 User Guide](../USER_GUIDE.md) — it covers install, config, MMU, calibration, slicer, and troubleshooting in one place.
+
   > **Warning**:
   >
   > General rule to keep the auto-update feature working: **never modify Klippain files directly**, but instead add overrides as per the following documentation. To proceed, you can modify all the pre-installed templates in your config root folder (`printer.cfg`, `mcu.cfg`, `variables.cfg` and `overrides.cfg` and, if applicable, the MMU configs files in the `mmu` directory created when you install Happy-Hare) as they will be preserved on update.
