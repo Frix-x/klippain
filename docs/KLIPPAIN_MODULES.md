@@ -81,7 +81,7 @@
 | **IS Workflow** | `macros/helpers/resonance_override.cfg` | Measure → analyze → apply shaper without SSH |
 | **Resonance Test** | `macros/calibration/test_speed.cfg` | Frequency sweep, accelerometer integration |
 
-**Key variables:** `variable_resonnance_test_point_xy`, `variable_resonnance_test_z_clearance`
+**Key variables:** `variable_resonance_test_point_xy`, `variable_resonance_test_z_clearance`
 
 ---
 
@@ -172,6 +172,12 @@
 | **Slicer profiles** | Start/end G-code with `START_PRINT` / `END_PRINT` params |
 | **Accelerometer** | `printer.cfg` — ADXL345/LIS2DW config |
 | **Thermal protection** | Klipper `heater_generic` + `thermal_protection` sections |
+
+---
+
+## Quick Start
+
+**New users:** See [📖 User Guide](../USER_GUIDE.md) for step-by-step install, config, and calibration.
 
 ---
 

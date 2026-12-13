@@ -162,6 +162,7 @@ Each material can have:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
+| `variable_klippain_mmu_enabled` | `False` | **Required** — Enable Klippain MMU integration (must be True for any MMU features) |
 | `variable_mmu_force_homing_in_start_print` | `False` | Force homing during START_PRINT with MMU |
 | `variable_mmu_unload_on_cancel_print` | `False` | Unload filament on cancel print |
 | `variable_mmu_unload_on_end_print` | `True` | Unload filament on end print |
@@ -228,8 +229,8 @@ Each material can have:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `variable_fix_heaters_temperature_settle` | `False` | Patch M190/M109 to avoid wait time on low thermal latency devices |
-| `variable_resonnance_test_point_xy` | `-1, -1` | Resonance test position (mm, -1,-1 = bed center at 50mm height) |
-| `variable_resonnance_test_z_clearance` | `50` | Z clearance for resonance testing (mm) |
+| `variable_resonance_test_point_xy` | `-1, -1` | Resonance test position (mm, -1,-1 = bed center at 50mm height) |
+| `variable_resonance_test_z_clearance` | `50` | Z clearance for resonance testing (mm) |
 
 ## START_PRINT and END_PRINT Actions
 
