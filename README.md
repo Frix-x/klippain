@@ -34,10 +34,17 @@ Klippain includes native integration with **Happy Hare v4** (the universal MMU d
 - **Migration from v3**: [Happy Hare v3→v4 Migration](./docs/happy-hare-v4-migration.md)
 - **Variables reference**: [MMU Variables](./docs/variables.md#mmu-variables)
 
-### Full Module Reference
+### Documentation Hub
 
-- **What Klippain Handles**: [Module/Feature Inventory](./docs/KLIPPAIN_MODULES.md) — print lifecycle, homing, probing, calibration, MMU, materials, hardware, etc.
-- **Features Overview**: [Features Documentation](./docs/features.md)
+| Need | Go To |
+|------|-------|
+| **Start here (any user)** | [📖 User Guide](./docs/USER_GUIDE.md) — install, config, MMU, calibration, slicer, troubleshooting |
+| **Module inventory** | [KLIPPAIN_MODULES.md](./docs/KLIPPAIN_MODULES.md) — what exists, key variables, enable checklist |
+| **Feature deep-dives** | [features/](./docs/features/) — PA, flow, IS, axis twist, adaptive mesh, dockable probes, etc. |
+| **Variables reference** | [variables.md](./docs/variables.md) — complete variable list with defaults |
+| **Overrides examples** | [overrides.md](./docs/overrides.md) — how to customize without editing source |
+| **MMU setup** | [HAPPY_HARE_MMU_SETUP.md](./docs/HAPPY_HARE_MMU_SETUP.md) — fresh vs existing install, slicer config |
+| **Migration v3→v4** | [happy-hare-v4-migration.md](./docs/happy-hare-v4-migration.md) |
 
 
 ## Installation
