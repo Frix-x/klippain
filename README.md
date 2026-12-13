@@ -15,9 +15,32 @@ Fun fact: "pain" \pɛ̃\ is the French word for bread, so there's no pain in thi
 
 This repository is a fork of [Frix-x/klippain](https://github.com/Frix-x/klippain) that tracks upstream and adds the following on top of it:
 
-- **Auxiliary part cooling fan** (`AUX_FAN`): an independent secondary part cooling fan, natively controllable through `START_AUX_FAN`/`STOP_AUX_FAN` macros and compatible with OrcaSlicer's "Auxiliary Part Cooling Fan" via an `M106 P2`/`M107 P2` bridge. Optional `AUX_FAN_TACHO` tachometer monitoring provides the same safety checks as the base fans. It is integrated in the start/end/cancel print sequence for chamber venting (when too hot), heatsoak heat spreading, and a post-print run-down to cool the bed faster. Enabling it requires uncommenting `[include config/hardware/fans/aux_fan.cfg]` (or the `aux_fan_tachometer.cfg` variant) in `user_templates/printer.cfg`, wiring the `AUX_FAN`/`AUX_FAN_TACHO` pins in `mcu.cfg`, and tuning the `variable_aux_fan_*` settings in `user_templates/variables.cfg`.
+### Happy Hare v4 MMU Integration (Complete)
 
-- **Automated config validation**: a CI pipeline (`tests/lint_jinja.py` and `tests/config_check.py`, run by `.github/workflows/validate.yml`) syntax-checks every templated macro block with Klipper's own Jinja2 environment, then assembles a full reference configuration and loads it with a real Klippy (standard and aux-fan-tachometer variants) to catch errors before they reach your printer. Run it locally with `python3 tests/lint_jinja.py` and `python3 tests/config_check.py standard <path-to-klipper>`.
+Full integration with **Happy Hare v4** (the universal MMU driver for Klipper) supporting ERCF, MMX, Box Turtle, Tradrack, EMU, and other MMUs:
+
+- **v4 API compatibility** — Migrated all deprecated v3 variables (`is_locked`, `is_paused`, `clog_detection` → `print_state`, `flowguard.enabled`)
+- **Print lifecycle hooks** — Delegates to `MMU_START_SETUP` / `MMU_START_LOAD_INITIAL_TOOL` / `MMU_END` instead of custom logic
+- **State change extensions** — `_MMU_ACTION_CHANGED`, `_MMU_PRINT_STATE_CHANGED`, `_MMU_EVENT` hooks for LEDs, maintenance counters, gate tracking
+- **Multi-unit awareness** — `printer.mmu_machine` support, per-unit info macros
+- **Advanced features** — FlowGuard, eSpooler, NFC/RFID helper macros
+- **Complete documentation** — Setup guide, migration guide (v3→v4), variable reference, troubleshooting
+
+### Auxiliary Part Cooling Fan (`AUX_FAN`)
+
+An independent secondary part cooling fan, natively controllable through `START_AUX_FAN`/`STOP_AUX_FAN` macros and compatible with OrcaSlicer's "Auxiliary Part Cooling Fan" via an `M106 P2`/`M107 P2` bridge. Optional `AUX_FAN_TACHO` tachometer monitoring provides the same safety checks as the base fans. Integrated in start/end/cancel print sequence for chamber venting (when too hot), heatsoak heat spreading, and post-print cool-down.
+
+### Automated Config Validation
+
+CI pipeline (`tests/lint_jinja.py` + `tests/config_check.py`, run by `.github/workflows/validate.yml`) syntax-checks every templated macro block with Klipper's own Jinja2 environment, then assembles a full reference configuration and loads it with a real Klippy (standard and aux-fan-tachometer variants) to catch errors before they reach your printer. Run locally: `python3 tests/lint_jinja.py` and `python3 tests/config_check.py standard <path-to-klipper>`.
+
+### Documentation Overhaul
+
+- **`USER_GUIDE.md`** — Beginner-friendly central hub: install paths, feature enable, calibration order, slicer config, troubleshooting
+- **`KLIPPAIN_MODULES.md`** — Complete module inventory with key variables and enable checklist
+- **`HAPPY_HARE_MMU_SETUP.md`** — MMU install (fresh vs existing), slicer config, workflows
+- **`happy-hare-v4-migration.md`** — v3→v4 migration guide with checklist
+- **`KLIPPAIN_MODULES.md`** — What Klippain handles vs external tools (Klipper, Moonraker, Happy Hare, Slicer)
 
 
 ## Features
