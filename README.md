@@ -26,6 +26,14 @@ Klippain is designed for versatility. By selecting and enabling the desired hard
 
 Custom features available out of the box include a full featured set of standard macros, **adaptive bed mesh**, **custom printer calibrations**, **automated input shaper workflows**, and **vibration measurement** macros and scripts, ... Refer to the [features documentation](./docs/features.md) for a detailed list and usage instructions.
 
+### Multi-Material (MMU) Support
+
+Klippain includes native integration with **Happy Hare v4** (the universal MMU driver for Klipper) supporting ERCF, MMX, Box Turtle, Tradrack, EMU, and other MMUs.
+
+- **Setup guide**: [Happy Hare v4 + MMU Setup](./docs/HAPPY_HARE_MMU_SETUP.md)
+- **Migration from v3**: [Happy Hare v3→v4 Migration](./docs/happy-hare-v4-migration.md)
+- **Variables reference**: [MMU Variables](./docs/variables.md#mmu-variables)
+
 
 ## Installation
 

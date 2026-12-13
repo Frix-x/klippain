@@ -4,6 +4,9 @@ Klippain is fully compatible with Multi-Material Units (MMU) and leverages the [
 
 This documentation outlines the procedures for setting up and operate an MMU within Klippain. It includes instructions on proper usage and troubleshooting common issues.
 
+> **Quick Start**: For a consolidated setup guide with slicer config, commands, and workflows, see [Happy Hare v4 + MMU Setup](./HAPPY_HARE_MMU_SETUP.md).
+> **Migration from v3**: See [Happy Hare v3→v4 Migration](./happy-hare-v4-migration.md).
+
 
 ## Installing HappyHare
 
