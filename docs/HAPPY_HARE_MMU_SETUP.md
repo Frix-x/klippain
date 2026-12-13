@@ -4,19 +4,84 @@
 
 ---
 
-## Quick Start Checklist
+## Installation Scenarios
 
-### 1. Install Happy Hare v4 (on Klipper host)
+### Scenario A: Fresh Klippain Install + Happy Hare (New Printer)
+
+**Order matters:** Install Klippain first, then Happy Hare.
 
 ```bash
+# 1. Install Klippain (from this fork)
+cd ~/printer_data/config
+git clone https://github.com/ndotzbgt/klippain.git .
+# Or use the install script:
+wget -O - https://raw.githubusercontent.com/ndotzbgt/klippain/main/install.sh | bash
+
+# 2. Configure Klippain basics (printer.cfg, mcu.cfg, etc.)
+# Follow docs/configuration.md
+
+# 3. Install Happy Hare v4 (separate, manual step)
 cd ~
 git clone https://github.com/moggieuk/Happy-Hare.git
 cd Happy-Hare
-./install.sh -i
-# Or interactive: ./install.sh -m
+./install.sh -m    # Use menuconfig for guided setup
 ```
 
-Select your MMU type (ERCF, MMX, etc.), controller board, and sensors via menuconfig.
+**Do NOT re-run Klippain's `install.sh` after Happy Hare.** Klippain's installer doesn't manage Happy Hare — they're independent.
+
+> **Why manual?** Happy Hare is a Klipper *extension* (Python modules + macros), not a Klippain feature. Klippain provides MMU *integration macros*; Happy Hare provides the *MMU driver*. Install both.
+
+---
+
+### Scenario B: Existing Klippain Install — Adding Happy Hare
+
+**Already have Klippain running? Just add Happy Hare:**
+
+```bash
+# 1. Install Happy Hare v4
+cd ~
+git clone https://github.com/moggieuk/Happy-Hare.git
+cd Happy-Hare
+./install.sh -m
+
+# 2. Enable MMU in Klippain
+# Edit your printer.cfg (in ~/printer_data/config):
+[include config/hardware/mmu.cfg]
+
+# 3. Update variables.cfg from template
+cp user_templates/variables.cfg variables.cfg
+# Edit variables.cfg → set variable_klippain_mmu_enabled: True
+# + other MMU variables (see below)
+
+# 4. Restart Klipper
+```
+
+**No need to re-run Klippain's install.sh.** Just add the include and variables.
+
+---
+
+### ❌ What NOT to Use
+
+| Method | Why Not |
+|--------|---------|
+| **KIAUH → Happy Hare** | Installs v3 (ERCF-Software-V3), not v4 |
+| **KIAUH → Klippain** | Installs upstream Frix-x/klippain, not this fork |
+| **Re-running Klippain install.sh** | Overwrites your config, doesn't install Happy Hare |
+
+> **Happy Hare v4 must be installed directly from source:** `git clone https://github.com/moggieuk/Happy-Hare.git`
+
+---
+
+## Quick Start Checklist (After Both Installed)
+
+### 1. Verify Happy Hare Installation
+
+```bash
+# On Klipper host
+cd ~/Happy-Hare
+./install.sh -i    # Re-run if needed
+# Select MMU type, board, sensors via menuconfig
+```
 
 ### 2. Verify Hardware
 
@@ -28,14 +93,14 @@ MMU_LOAD             # Test load to nozzle
 MMU_UNLOAD           # Test unload
 ```
 
-### 3. Update Klippain Config
+### 3. Enable MMU in Klippain
 
 Ensure `printer.cfg` includes:
 ```cfg
 [include config/hardware/mmu.cfg]
 ```
 
-And `config/hardware/mmu.cfg` references v4 includes (managed by Happy Hare installer).
+`config/hardware/mmu.cfg` references v4 includes (managed by Happy Hare installer).
 
 ### 4. Copy Updated Variables Template
 
@@ -54,6 +119,18 @@ variable_mmu_flowguard_enabled: True
 variable_mmu_espooler_enabled: False
 variable_mmu_nfc_enabled: False
 ```
+
+---
+
+## Understanding the Split: Klippain vs Happy Hare
+
+| Component | What It Is | Installed By |
+|-----------|------------|--------------|
+| **Klippain** | Klipper config framework (macros, templates, printer.cfg structure) | You — via git clone or install.sh |
+| **Happy Hare v4** | MMU *driver* (Python modules, Klipper extension, macros, menuconfig) | You — manual `git clone` + `./install.sh -m` |
+| **Klippain's MMU macros** | Integration layer — calls Happy Hare commands (`MMU_START_SETUP`, etc.) | Part of Klippain fork |
+
+**They are independent projects.** Klippain doesn't install Happy Hare; Happy Hare doesn't install Klippain. You install both.
 
 ---
 
