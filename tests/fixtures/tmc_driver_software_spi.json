@@ -1,0 +1,147 @@
+{
+  "config/hardware/axis/X/TMC/TMC2209.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc2209\""},
+    "tmc2209 stepper_x": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "X_TMCUART"}
+  },
+  "config/hardware/axis/X/TMC/TMC2209_1-Motor.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc2209\""},
+    "tmc2209 stepper_x": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "X_TMCUART"}
+  },
+  "config/hardware/axis/X/TMC/TMC2209_2-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc2209\""},
+    "tmc2209 stepper_x": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "X_TMCUART"},
+    "tmc2209 stepper_x1": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "X1_TMCUART"}
+  },
+  "config/hardware/axis/X/TMC/TMC2209_V0specific.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc2209\""},
+    "tmc2209 stepper_x": {"driver_HEND": "1", "driver_HSTRT": "4", "driver_PWM_FREQ": "1", "driver_PWM_GRAD": "8", "driver_PWM_LIM": "8", "driver_PWM_REG": "4", "driver_TBL": "2", "driver_TOFF": "2", "interpolate": "True", "run_current": "0.7", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "X_TMCUART"}
+  },
+  "config/hardware/axis/X/TMC/TMC2240.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc2240\""},
+    "tmc2240 stepper_x": {"cs_pin": "X_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/X/TMC/TMC2240_1-Motor.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc2240\""},
+    "tmc2240 stepper_x": {"cs_pin": "X_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/X/TMC/TMC2240_2-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc2240\""},
+    "tmc2240 stepper_x": {"cs_pin": "X_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc2240 stepper_x1": {"cs_pin": "X1_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/X/TMC/TMC5160.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc5160\""},
+    "tmc5160 stepper_x": {"cs_pin": "X_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/X/TMC/TMC5160_1-Motor.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc5160\""},
+    "tmc5160 stepper_x": {"cs_pin": "X_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/X/TMC/TMC5160_2-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_x_driver": "\"tmc5160\""},
+    "tmc5160 stepper_x": {"cs_pin": "X_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "stealthchop_threshold": "0"},
+    "tmc5160 stepper_x1": {"cs_pin": "X1_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Y/TMC/TMC2209.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc2209\""},
+    "tmc2209 stepper_y": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Y_TMCUART"}
+  },
+  "config/hardware/axis/Y/TMC/TMC2209_1-Motor.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc2209\""},
+    "tmc2209 stepper_y": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Y_TMCUART"}
+  },
+  "config/hardware/axis/Y/TMC/TMC2209_2-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc2209\""},
+    "tmc2209 stepper_y": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Y_TMCUART"},
+    "tmc2209 stepper_y1": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Y1_TMCUART"}
+  },
+  "config/hardware/axis/Y/TMC/TMC2209_V0specific.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc2209\""},
+    "tmc2209 stepper_y": {"driver_HEND": "1", "driver_HSTRT": "4", "driver_PWM_FREQ": "1", "driver_PWM_GRAD": "8", "driver_PWM_LIM": "8", "driver_PWM_REG": "4", "driver_TBL": "2", "driver_TOFF": "2", "interpolate": "True", "run_current": "0.7", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Y_TMCUART"}
+  },
+  "config/hardware/axis/Y/TMC/TMC2240.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc2240\""},
+    "tmc2240 stepper_y": {"cs_pin": "Y_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Y/TMC/TMC2240_1-Motor.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc2240\""},
+    "tmc2240 stepper_y": {"cs_pin": "Y_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Y/TMC/TMC2240_2-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc2240\""},
+    "tmc2240 stepper_y": {"cs_pin": "Y_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc2240 stepper_y1": {"cs_pin": "Y1_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Y/TMC/TMC5160.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc5160\""},
+    "tmc5160 stepper_y": {"cs_pin": "Y_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Y/TMC/TMC5160_1-Motor.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc5160\""},
+    "tmc5160 stepper_y": {"cs_pin": "Y_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Y/TMC/TMC5160_2-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_y_driver": "\"tmc5160\""},
+    "tmc5160 stepper_y": {"cs_pin": "Y_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "stealthchop_threshold": "0"},
+    "tmc5160 stepper_y1": {"cs_pin": "Y1_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Z/TMC/TMC2209_1-Motor.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_z_driver": "\"tmc2209\""},
+    "tmc2209 stepper_z": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Z_TMCUART"}
+  },
+  "config/hardware/axis/Z/TMC/TMC2209_3-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_z_driver": "\"tmc2209\""},
+    "tmc2209 stepper_z": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Z_TMCUART"},
+    "tmc2209 stepper_z1": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Z1_TMCUART"},
+    "tmc2209 stepper_z2": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Z2_TMCUART"}
+  },
+  "config/hardware/axis/Z/TMC/TMC2209_4-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_z_driver": "\"tmc2209\""},
+    "tmc2209 stepper_z": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Z_TMCUART"},
+    "tmc2209 stepper_z1": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Z1_TMCUART"},
+    "tmc2209 stepper_z2": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Z2_TMCUART"},
+    "tmc2209 stepper_z3": {"interpolate": "True", "run_current": "0.8", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "Z3_TMCUART"}
+  },
+  "config/hardware/axis/Z/TMC/TMC2240_1-Motor.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_z_driver": "\"tmc2240\""},
+    "tmc2240 stepper_z": {"cs_pin": "Z_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Z/TMC/TMC2240_3-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_z_driver": "\"tmc2240\""},
+    "tmc2240 stepper_z": {"cs_pin": "Z_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc2240 stepper_z1": {"cs_pin": "Z1_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc2240 stepper_z2": {"cs_pin": "Z2_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Z/TMC/TMC2240_4-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_z_driver": "\"tmc2240\""},
+    "tmc2240 stepper_z": {"cs_pin": "Z_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc2240 stepper_z1": {"cs_pin": "Z1_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc2240 stepper_z2": {"cs_pin": "Z2_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc2240 stepper_z3": {"cs_pin": "Z3_TMCUART", "interpolate": "True", "run_current": "0.7", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Z/TMC/TMC5160_1-Motor.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_z_driver": "\"tmc5160\""},
+    "tmc5160 stepper_z": {"cs_pin": "Z_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Z/TMC/TMC5160_3-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_z_driver": "\"tmc5160\""},
+    "tmc5160 stepper_z": {"cs_pin": "Z_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc5160 stepper_z1": {"cs_pin": "Z1_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc5160 stepper_z2": {"cs_pin": "Z2_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/axis/Z/TMC/TMC5160_4-Motors.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_z_driver": "\"tmc5160\""},
+    "tmc5160 stepper_z": {"cs_pin": "Z_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc5160 stepper_z1": {"cs_pin": "Z1_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc5160 stepper_z2": {"cs_pin": "Z2_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"},
+    "tmc5160 stepper_z3": {"cs_pin": "Z3_TMCUART", "interpolate": "True", "run_current": "0.8", "sense_resistor": "0.075", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  },
+  "config/hardware/extruder/TMC/TMC2209.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_e_driver": "\"tmc2209\""},
+    "tmc2209 extruder": {"interpolate": "True", "run_current": "0.45", "sense_resistor": "0.110", "stealthchop_threshold": "0", "uart_pin": "E_TMCUART"}
+  },
+  "config/hardware/extruder/TMC/TMC2240.cfg": {
+    "gcode_macro _USER_VARIABLES": {"gcode": "", "variable_e_driver": "\"tmc2240\""},
+    "tmc2240 extruder": {"cs_pin": "E_TMCUART", "interpolate": "True", "run_current": "0.6", "spi_software_miso_pin": "DRIVER_SPI_MISO", "spi_software_mosi_pin": "DRIVER_SPI_MOSI", "spi_software_sclk_pin": "DRIVER_SPI_SCK", "spi_speed": "500000", "stealthchop_threshold": "0"}
+  }
+}
