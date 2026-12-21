@@ -60,6 +60,25 @@ gcode:
   # Put your custom prime line G-code here...
 ```
 
+## Hardware SPI for TMC2240 and TMC5160 drivers
+
+By default the TMC2240 and TMC5160 driver files use software SPI on the `DRIVER_SPI_MOSI`, `DRIVER_SPI_MISO` and `DRIVER_SPI_SCK` pins from your `mcu.cfg`. If your driver sockets are wired to a hardware SPI bus, you can use it instead:
+
+1. In `mcu.cfg` (or `printer.cfg`), include the `_hwspi` variant of your driver file, for example `TMC5160_3-Motors_hwspi.cfg` instead of `TMC5160_3-Motors.cfg`.
+2. In `overrides.cfg`, set the bus of every driver section, for example `spi2`:
+
+```
+[tmc5160 stepper_z]
+spi_bus: spi2
+
+[tmc5160 stepper_z1]
+spi_bus: spi2
+
+[tmc5160 stepper_z2]
+spi_bus: spi2
+```
+
+
 ## Custom START_PRINT and END_PRINT actions
 
 `START_PRINT` and `END_PRINT` are built from ordered action lists in `_USER_VARIABLES`.
