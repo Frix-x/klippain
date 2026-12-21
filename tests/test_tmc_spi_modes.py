@@ -1,7 +1,8 @@
 """Software and hardware SPI variants of the TMC driver configs.
 
 The software-SPI driver files are the public interface existing users include,
-so their resolved configuration is pinned to a golden file.
+so their resolved configuration is pinned to a golden file. The ``_hwspi``
+variants must resolve to the same settings minus the software SPI pins.
 
 Regenerate the golden file (only when a driver setting changes on purpose):
     python tests/test_tmc_spi_modes.py --write-golden
@@ -21,6 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 GOLDEN_PATH = Path(__file__).with_name("fixtures") / "tmc_driver_software_spi.json"
 DRIVER_DIRS = ("config/hardware/axis/*/TMC", "config/hardware/extruder/TMC")
 INCLUDE_RE = re.compile(r"^\[include\s+(?P<path>[^\]]+?)\s*\]\s*$")
+HWSPI_SUFFIX = "_hwspi"
 SOFTWARE_PIN_OPTIONS = {
     "spi_software_sclk_pin",
     "spi_software_mosi_pin",
@@ -59,7 +61,7 @@ def driver_files(variant: str) -> list[Path]:
     for pattern in DRIVER_DIRS:
         for directory in sorted(REPO_ROOT.glob(pattern)):
             for path in sorted(directory.glob("*.cfg")):
-                is_hw = path.stem.endswith("_hwspi")
+                is_hw = path.stem.endswith(HWSPI_SUFFIX)
                 if (variant == "hwspi") == is_hw:
                     files.append(path)
     return files
@@ -84,6 +86,25 @@ class TmcSpiModesTest(unittest.TestCase):
         for name, expected in golden.items():
             with self.subTest(file=name):
                 self.assertEqual(expected, current[name])
+
+    def test_hwspi_variant_exists_for_every_spi_driver_file(self):
+        for path in driver_files("software"):
+            if not any(o in SOFTWARE_PIN_OPTIONS for s in resolve(path).values() for o in s):
+                continue
+            with self.subTest(file=key(path)):
+                self.assertTrue(path.with_name(f"{path.stem}{HWSPI_SUFFIX}.cfg").is_file())
+
+    def test_hwspi_variants_match_software_without_software_pins(self):
+        for path in driver_files("hwspi"):
+            software = path.with_name(path.stem.removesuffix(HWSPI_SUFFIX) + ".cfg")
+            with self.subTest(file=key(path)):
+                self.assertTrue(software.is_file(), "no software counterpart")
+                hardware = resolve(path)
+                self.assertEqual(strip_software_pins(resolve(software)), hardware)
+                for options in hardware.values():
+                    self.assertFalse(SOFTWARE_PIN_OPTIONS & set(options))
+                    # The bus is chosen per machine in overrides.cfg.
+                    self.assertNotIn("spi_bus", options)
 
 
 def format_golden(golden) -> str:
