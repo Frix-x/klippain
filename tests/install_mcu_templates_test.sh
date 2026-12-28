@@ -50,6 +50,11 @@ for category in "${template_categories[@]}"; do
     fi
 done
 
+if ! build_template_menu_entries "${repo_root}/user_templates/mcu_defaults/toolhead" | grep -F "${repo_root}/user_templates/mcu_defaults/toolhead/Bondtech_INDX.cfg" >/dev/null; then
+    printf 'FAIL: Bondtech INDX toolhead template is not listed by the installer\n' >&2
+    exit 1
+fi
+
 if grep -q 'mcu_defaults/expand"' "${repo_root}/install.sh"; then
     printf 'FAIL: installer still references stale mcu_defaults/expand path\n' >&2
     exit 1
