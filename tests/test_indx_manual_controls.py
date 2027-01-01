@@ -122,34 +122,23 @@ class IndxManualControlsTest(unittest.TestCase):
             runner.run('INDX_LOAD_CELL_CALIBRATE_APPLY')
         self.assertEqual([], runner.moves())
 
-    def test_apply_runs_calibration_and_opens_latch_without_homing_or_save(self):
+    def test_apply_calibrates_without_moving_or_opening_the_latch(self):
         runner = MacroRunner()
         runner.run('INDX_LOAD_CELL_CALIBRATE')
         runner.run('INDX_LATCH_CLOSE')
         runner.events.clear()
         runner.run('INDX_LOAD_CELL_CALIBRATE_APPLY')
-        self.assertEqual([-11], [float(move['DISTANCE']) for move in runner.moves()])
-        self.assertEqual([25], [float(move['SPEED']) for move in runner.moves()])
-        self.assertTrue(all(float(move['CURRENT']) == 0.6 for move in runner.moves()))
+        self.assertEqual([], runner.moves())
         commands = [command for command, _ in runner.events]
-        move = commands.index('INDX_EXTRUDER_MOVE')
         calibrate, accept = commands.index('CALIBRATE'), commands.index('ACCEPT')
-        self.assertTrue(calibrate < accept < move)
-        warning = next(i for i, (command, args) in enumerate(runner.events)
-                       if command == 'RESPOND' and 'fails' in args.get('MSG', ''))
-        self.assertLess(warning, calibrate)
-        self.assertIn('latch', runner.events[warning][1]['MSG'])
-        support = next(i for i, (command, args) in enumerate(runner.events)
-                       if command == 'RESPOND' and 'without touching' in args.get('MSG', ''))
-        self.assertLess(support, calibrate)
-        self.assertIn('automatically', runner.events[support][1]['MSG'])
-        self.assertEqual('SET_EXTRUDER_ROTATION_DISTANCE', commands[move + 1])
-        self.assertEqual(6.4, float(runner.events[move + 1][1]['DISTANCE']))
+        self.assertLess(calibrate, accept)
         self.assertEqual('1600', runner.events[calibrate][1]['GRAMS'])
         self.assertFalse(runner.printer['gcode_macro _INDX_LOAD_CELL_CALIBRATION']['tared'])
         self.assertEqual(6.4, runner.rotation_distance)
         self.assertNotIn('G28', commands)
         self.assertNotIn('SAVE_CONFIG', commands)
+        messages = [args.get('MSG', '') for command, args in runner.events if command == 'RESPOND']
+        self.assertTrue(any('locked' in message.lower() for message in messages))
 
     def test_apply_requires_tare_and_active_session_before_any_move(self):
         for tared, session in [(False, False), (False, True), (True, False)]:
