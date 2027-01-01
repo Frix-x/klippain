@@ -13,7 +13,7 @@ Use emergency stop if motion is unsafe.
 From the console, for example:
 
 ```text
-CALIBRATE TYPE=max_flow MATERIAL=ABS BED_TEMP=100 EXTRUDER_TEMP=250 START_FLOW=8 END_FLOW=20
+CALIBRATE_PRINT TYPE=max_flow MATERIAL=ABS BED_TEMP=100 EXTRUDER_TEMP=250 START_FLOW=8 END_FLOW=20
 ```
 
 The print uses the regular Klippain start and end routines. The part is scaled
