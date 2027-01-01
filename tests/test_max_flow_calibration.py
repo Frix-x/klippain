@@ -71,7 +71,7 @@ def spiral(output):
 def test_calibrate_preflights_before_heating_and_includes_brim_in_size():
     config = configparser.RawConfigParser(interpolation=None)
     config.read(CONFIG.parent / "calibrate.cfg")
-    template = ENV.from_string(config["gcode_macro CALIBRATE"]["gcode"])
+    template = ENV.from_string(config["gcode_macro CALIBRATE_PRINT"]["gcode"])
     printer = {
         "gcode_macro _USER_VARIABLES": {
             "print_default_bed_temp": 100, "print_default_extruder_temp": 250,
