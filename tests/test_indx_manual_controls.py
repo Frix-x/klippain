@@ -125,25 +125,26 @@ class IndxManualControlsTest(unittest.TestCase):
     def test_apply_runs_calibration_and_opens_latch_without_homing_or_save(self):
         runner = MacroRunner()
         runner.run('INDX_LOAD_CELL_CALIBRATE')
+        runner.run('INDX_LATCH_CLOSE')
         runner.events.clear()
         runner.run('INDX_LOAD_CELL_CALIBRATE_APPLY')
-        self.assertEqual([11, 10, -11], [float(move['DISTANCE']) for move in runner.moves()])
-        self.assertEqual([25, 5, 25], [float(move['SPEED']) for move in runner.moves()])
+        self.assertEqual([-11], [float(move['DISTANCE']) for move in runner.moves()])
+        self.assertEqual([25], [float(move['SPEED']) for move in runner.moves()])
         self.assertTrue(all(float(move['CURRENT']) == 0.6 for move in runner.moves()))
         commands = [command for command, _ in runner.events]
-        moves = [i for i, command in enumerate(commands) if command == 'INDX_EXTRUDER_MOVE']
+        move = commands.index('INDX_EXTRUDER_MOVE')
         calibrate, accept = commands.index('CALIBRATE'), commands.index('ACCEPT')
-        self.assertTrue(moves[0] < moves[1] < calibrate < accept < moves[2])
+        self.assertTrue(calibrate < accept < move)
         warning = next(i for i, (command, args) in enumerate(runner.events)
                        if command == 'RESPOND' and 'fails' in args.get('MSG', ''))
-        self.assertLess(warning, moves[0])
+        self.assertLess(warning, calibrate)
         self.assertIn('latch', runner.events[warning][1]['MSG'])
         support = next(i for i, (command, args) in enumerate(runner.events)
-                       if command == 'RESPOND' and 'Support the tool' in args.get('MSG', ''))
-        self.assertLess(support, moves[0])
+                       if command == 'RESPOND' and 'without touching' in args.get('MSG', ''))
+        self.assertLess(support, calibrate)
         self.assertIn('automatically', runner.events[support][1]['MSG'])
-        self.assertEqual('SET_EXTRUDER_ROTATION_DISTANCE', commands[moves[1] + 1])
-        self.assertEqual(6.4, float(runner.events[moves[1] + 1][1]['DISTANCE']))
+        self.assertEqual('SET_EXTRUDER_ROTATION_DISTANCE', commands[move + 1])
+        self.assertEqual(6.4, float(runner.events[move + 1][1]['DISTANCE']))
         self.assertEqual('1600', runner.events[calibrate][1]['GRAMS'])
         self.assertFalse(runner.printer['gcode_macro _INDX_LOAD_CELL_CALIBRATION']['tared'])
         self.assertEqual(6.4, runner.rotation_distance)
@@ -167,6 +168,14 @@ class IndxManualControlsTest(unittest.TestCase):
         runner.events.clear()
         with self.assertRaises(ValueError):
             runner.run('INDX_LOAD_CELL_CALIBRATE_APPLY')
+        self.assertEqual([], runner.events)
+
+    def test_calibration_lock_rejects_low_current_before_motion(self):
+        runner = MacroRunner(run_current=0.5)
+        runner.run('INDX_LOAD_CELL_CALIBRATE')
+        runner.events.clear()
+        with self.assertRaises(ValueError):
+            runner.run('INDX_LATCH_CLOSE')
         self.assertEqual([], runner.events)
 
     def test_latch_rejects_other_active_extruder_before_changing_rotation(self):
